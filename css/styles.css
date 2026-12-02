@@ -23,6 +23,14 @@
 
 * { box-sizing: border-box; }
 
+/* The HTML `hidden` attribute is only a UA rule, `[hidden] { display: none }`,
+   so ANY author rule that sets display beats it. `.btn` sets
+   `display: inline-block`, which meant the "Open the App Store" link on /get/
+   -- marked hidden, and reported as hidden by the DOM -- was drawn on screen
+   anyway, offering a dead Apple page for an app that is not published yet.
+   The attribute check passed while the actual page was wrong. */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {
