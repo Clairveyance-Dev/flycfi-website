@@ -36,17 +36,26 @@
 <main>
 
   <section class="hero">
-    <div class="container">
-      <p class="eyebrow">For flight instructors</p>
-      <h1>Every student, every lesson,<br>every endorsement &mdash; in one place.</h1>
-      <p class="lede">FlyCFI is a student tracker for CFIs. A real Part&nbsp;61 syllabus,
-      ACS-graded lessons, hours against the regulation, endorsements that print onto
-      labels, and an app of their own for each student.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" aria-disabled="true" href="#">Coming to the App Store</a>
-        <a class="btn btn-ghost" href="/support/">Get in touch</a>
+    <div class="container hero-split">
+      <div>
+        <p class="eyebrow">For flight instructors</p>
+        <h1>Every student, every lesson, every endorsement &mdash; in one place.</h1>
+        <p class="lede">FlyCFI is a student tracker for CFIs. A real Part&nbsp;61 syllabus,
+        ACS-graded lessons, hours against the regulation, endorsements that print onto
+        labels, and an app of their own for each student.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/get/" data-store-cta
+             data-store-cta-live="Download on the App Store">Get FlyCFI</a>
+          <a class="btn btn-ghost" href="/support/">Get in touch</a>
+        </div>
+        <p class="note" data-store-note>Submitted to the App Store and awaiting review.
+        That button, and the code at the foot of this page, start working the moment it
+        is approved &mdash; nothing to reprint and nothing to re-scan.</p>
       </div>
-      <p class="note">In testing now. Want in early? <a href="mailto:support@flycfi.app">Say hello</a>.</p>
+      <div class="hero-shot">
+        <img src="/assets/shots/dashboard.png" width="478" height="1040"
+             alt="The FlyCFI dashboard: active students, hours flown in the last seven days, and a Needs you today list.">
+      </div>
     </div>
   </section>
 
@@ -100,9 +109,58 @@
   </section>
 
   <section>
+    <div class="container">
+      <h2>A look at it</h2>
+      <p class="measure">Six screens from the iPhone app. Nothing here is a mock-up or a
+      marketing render: these are the real screens, with a demonstration operation
+      loaded into them.</p>
+      <div class="shots">
+        <div class="shot">
+          <img src="/assets/shots/students.png" width="478" height="1040" loading="lazy"
+               alt="The Students screen, each student showing their stage and how far through the syllabus they are.">
+          <h3>Students</h3>
+          <p>Stage, progress through the 55 lessons, and what is next for each one.</p>
+        </div>
+        <div class="shot">
+          <img src="/assets/shots/syllabus.png" width="478" height="1040" loading="lazy"
+               alt="The Syllabus screen for the Part 61 Private Pilot course, showing four stages and the lesson counts.">
+          <h3>Syllabus</h3>
+          <p>Four stages, 55 lessons, and the ground-and-flight pairs marked as tied.</p>
+        </div>
+        <div class="shot">
+          <img src="/assets/shots/endorsements.png" width="478" height="1040" loading="lazy"
+               alt="The Endorsements screen showing AC 61-65K wording for the practical test prerequisites.">
+          <h3>Endorsements</h3>
+          <p>All 23 from AC&nbsp;61-65K, the blanks marked, the regulation cited.</p>
+        </div>
+        <div class="shot">
+          <img src="/assets/shots/records.png" width="478" height="1040" loading="lazy"
+               alt="The Records screen showing instruction given, solo endorsements and test results over a rolling 24 months.">
+          <h3>Records</h3>
+          <p>Instruction given, solo endorsements, test results &mdash; rolling 24 months.</p>
+        </div>
+        <div class="shot">
+          <img src="/assets/shots/library.png" width="478" height="1040" loading="lazy"
+               alt="The Library screen showing saved resources in folders and the lesson packets built from them.">
+          <h3>Library</h3>
+          <p>Your links in folders, and the lesson packets built out of them.</p>
+        </div>
+        <div class="shot">
+          <img src="/assets/shots/dashboard.png" width="478" height="1040" loading="lazy"
+               alt="The FlyCFI dashboard with a Needs you today list.">
+          <h3>Dashboard</h3>
+          <p>What needs you today, in the order it will bite you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Your students get their own app</h2>
+    </div>
     <div class="container split">
       <div>
-        <h2>Your students get their own app</h2>
         <p>Invite a student with an eight-character code. They see what is next and the
         brief you wrote for it, where they are in the syllabus, your went-well /
         needs-work / next notes, their homework, their hours and their endorsements
@@ -110,7 +168,7 @@
         <p>You can cut access off at any moment, and it takes effect at once.</p>
       </div>
       <div>
-        <h3 style="margin-top:0">What a student can never see</h3>
+        <h3>What a student can never see</h3>
         <ul class="plain no">
           <li>Your private note on a debrief</li>
           <li>Their citizenship record or any scan of a document</li>
@@ -120,6 +178,50 @@
         </ul>
         <p class="note">Not a setting. The database hands a student session a short list
         of views that do not contain those columns.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Three things worth knowing</h2>
+      <div class="notes">
+
+        <div class="writeup">
+          <h3>It would rather admit it does not know</h3>
+          <p>Five of the aeronautical experience requirements in 61.109(a) and 61.129(a)
+          are written in terms the app cannot see from a logbook entry: how far the
+          cross-country actually went, which airport the landings were at, whether the
+          night flight was in the right conditions. Most software quietly treats those
+          as zero, which is the one answer guaranteed to be wrong.</p>
+          <p>FlyCFI marks them <em>your instructor confirms this one</em> and leaves them
+          marked until you tick the qualifying flight on a debrief. After that it can
+          answer from your own record. A number this app shows you is a number it can
+          account for.</p>
+        </div>
+
+        <div class="writeup">
+          <h3>A box of labels is not cheap</h3>
+          <p>Endorsements print straight onto Avery 5163, 5164 and 5160. The problem with
+          printing onto labels is never the text &mdash; it is the first sheet, which
+          comes out a sixteenth of an inch high and takes the whole sheet with it.</p>
+          <p>So there is an alignment sheet you run on plain paper first, and a skip
+          count for a sheet that already has four labels missing from it. Small features.
+          They are the difference between using the printing and never touching it
+          twice.</p>
+        </div>
+
+        <div class="writeup">
+          <h3>The FAA&rsquo;s words, not a summary of them</h3>
+          <p>Every lesson carries the FAA procedure step by step, the completion
+          standards and the ACS risk elements as the FAA published them. Not condensed,
+          not reworded, not &ldquo;in plain English&rdquo;. If the ACS says a task is to
+          be done to a tolerance, the app says that tolerance.</p>
+          <p>Where the wording has a revision &mdash; AC&nbsp;61-65K, for instance
+          &mdash; the app says which revision it was built from and offers you the
+          current text, rather than hoping nobody checks.</p>
+        </div>
+
       </div>
     </div>
   </section>
@@ -136,27 +238,111 @@
       anybody&rsquo;s logbook.</p>
     </div>
   </section>
+
+  <section>
+    <div class="container">
+      <h2>What it costs</h2>
+    </div>
+    <div class="container split">
+      <div>
+        <p class="lede" style="font-size:1.1rem">
+          <strong style="color:var(--gold);font-size:1.9rem">$59.99</strong> a year, for
+          one instructor and as many students as you teach.</p>
+        <p>Every instructor gets <strong>14 days free</strong>, counted from the day you
+        set your operation up. Nothing is charged until you choose to subscribe, and you
+        cancel in the App Store like anything else.</p>
+        <p class="note">US price. Apple sets the equivalent in other countries.</p>
+      </div>
+      <div>
+        <h3>Your students never pay</h3>
+        <p>Their side of FlyCFI is free and always will be. One instructor subscription
+        covers the instructor and every student invited to it &mdash; there is no
+        per-student charge and no seat count to manage.</p>
+        <p>There is no advertising, nothing is sold to anyone, and there is no analytics
+        SDK in the app. The subscription is the whole business model, which is the point.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Also by Clairveyance</h2>
+      <div class="also">
+        <img class="also-icon" src="/assets/flyregs-icon.png" alt="FlyRegs" width="76" height="76">
+        <div>
+          <h3>FlyRegs &mdash; the regulations themselves, free</h3>
+          <p>The FAR, the AIM, the Pilot/Controller Glossary, the Advisory Circulars and
+          the Airworthiness Directives, in full text, searchable, and kept current.
+          Free to browse and search. Built for pilots, mechanics, operators and flight
+          schools.</p>
+          <p>The two apps are deliberately not the same app. FlyCFI keeps the training
+          record; FlyRegs keeps the law. Tap a regulation anywhere in FlyCFI and it
+          opens in FlyRegs &mdash; the link names the document and nothing else, so
+          nothing about you or your students goes across with it.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://flyregs.com/">Visit flyregs.com</a>
+            <a class="btn btn-ghost" href="https://apps.apple.com/app/id6785706782">FlyRegs on the App Store</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
-  <div class="container foot-row">
-    <img src="/assets/wordmark.png" alt="FlyCFI">
-    <span>&copy; 2026 Clairveyance</span>
-    <span class="spacer"></span>
-    <a href="/support/">Support</a>
-    <a href="/privacy/">Privacy</a>
-    <a href="/terms/">Terms</a>
-    <a href="mailto:support@flycfi.app">support@flycfi.app</a>
-  </div>
-  <div class="container foot-qr">
-    <a href="/get/"><img src="/assets/share-qr.png" alt="QR code — get FlyCFI" width="96" height="96"></a>
-    <p>Point a phone camera at the code, or visit <a href="/get/">flycfi.app/get</a>, to get FlyCFI.</p>
-  </div>
-  <div class="container" style="margin-top:14px">
-    <p style="margin:0;font-size:.86rem">FlyCFI&trade; and the FlyCFI logo are trademarks of Clairveyance.
-    FlyCFI is not endorsed by or affiliated with the Federal Aviation Administration.</p>
+  <div class="container">
+
+    <div class="foot-grid">
+
+      <div class="foot-brand">
+        <img class="foot-mark" src="/assets/wordmark.png" alt="FlyCFI">
+        <p>The student tracker for flight instructors. A real Part&nbsp;61 syllabus,
+        ACS-graded lessons, and the 61.189 record kept for you.</p>
+      </div>
+
+      <div class="foot-col">
+        <h4>FlyCFI</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/get/">Get the app</a></li>
+          <li><a href="/support/">Support</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/terms/">Terms of use</a></li>
+          <li><a href="mailto:support@flycfi.app">support@flycfi.app</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col foot-get">
+        <h4>Get FlyCFI</h4>
+        <a class="qr-plate" href="/get/"><img src="/assets/share-qr.png" alt="QR code — get FlyCFI" width="104" height="104"></a>
+        <p>Point a phone camera at the code, or go to <a href="/get/">flycfi.app/get</a>.</p>
+      </div>
+
+    </div>
+
+    <div class="foot-also">
+      <img src="/assets/flyregs-icon.png" alt="" aria-hidden="true" width="40" height="40">
+      <p><strong>Also by Clairveyance:</strong> <a href="https://flyregs.com/">FlyRegs</a>
+      &mdash; the FAR, AIM, Pilot/Controller Glossary and Airworthiness Directives, free
+      and kept current. It is what FlyCFI opens when you tap a regulation.</p>
+    </div>
+
+    <div class="foot-bottom">
+      <p>&copy; 2026 Clairveyance. All rights reserved.</p>
+      <p>FlyCFI&trade; and the FlyCFI logo are trademarks of Clairveyance.</p>
+      <p>FlyCFI is not endorsed by or affiliated with the Federal Aviation Administration.</p>
+    </div>
+
   </div>
 </footer>
 
+<script src="/js/store.js"></script>
 </body>
 </html>

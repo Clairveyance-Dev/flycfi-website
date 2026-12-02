@@ -66,6 +66,17 @@ a:hover { text-decoration: underline; }
 .nav-links a { color: var(--t2); font-weight: 600; font-size: .96rem; }
 .nav-links a:hover, .nav-links a.is-active { color: var(--gold); text-decoration: none; }
 
+/* Below ~620px the wordmark and four links do not fit on one line. They were
+   not wrapping -- they were overflowing: at 360px (an iPhone 13 mini) "Terms"
+   sat 2px past the right edge of the document and the page scrolled sideways.
+   Give the links a row of their own instead of squeezing them. */
+@media (max-width: 620px) {
+  .nav { flex-wrap: wrap; min-height: 0; padding-top: 14px; padding-bottom: 12px; gap: 10px 16px; }
+  .brand img { height: 46px; }
+  .nav-links { margin-left: 0; width: 100%; gap: 20px; }
+  .nav-links a { font-size: .92rem; }
+}
+
 /* ------------------------------------------------------------ hero -- */
 .hero { position: relative; padding: 84px 0 56px; overflow: hidden; }
 .hero::before {
@@ -110,6 +121,12 @@ section { padding: 10px 0 36px; }
 
 .split { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
 @media (min-width: 860px) { .split { grid-template-columns: 1fr 1fr; gap: 44px; } }
+/* Both columns start at the same line. The heading used to live inside the
+   left column, so the right column -- which starts with an h3 -- began about
+   40px higher than the left one and the two halves read as misaligned. The
+   section heading now sits above the grid, and nothing in either column
+   carries a top margin on its first element. */
+.split > div > :first-child { margin-top: 0; }
 
 ul.plain { list-style: none; padding: 0; margin: 0; }
 ul.plain li {
@@ -130,43 +147,139 @@ ul.plain.no li::before { content: '✕'; color: #E0795E; }
 .prose ul { padding-left: 1.1em; }
 .prose li { margin-bottom: .4em; }
 
-/* ---------------------------------------------------------- footer -- */
-.site-footer {
-  border-top: 1px solid var(--line); margin-top: 40px;
-  padding: 34px 0 48px; color: var(--t3); font-size: .92rem;
+/* --------------------------------------------------- screenshots -- */
+/* The phone frames. The screenshots are 478x1040 -- twice the size they
+   are drawn at -- so they stay sharp on a retina screen. State width AND
+   height on every <img> so the page does not jump as they arrive. */
+.shots {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  margin-top: 8px;
 }
-.site-footer .foot-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+/* Fixed breakpoints, not auto-fit: six phones against auto-fit gave four on
+   the first row and two stranded on the second. Three and three. */
+@media (min-width: 560px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .shots { grid-template-columns: repeat(3, 1fr); gap: 26px 18px; } }
+.shot { text-align: center; }
+.shot img {
+  width: 100%;
+  max-width: 239px;
+  height: auto;
+  display: block;
+  margin: 0 auto 12px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+.shot h3 { font-size: 1.05rem; margin: 0 0 .25em; }
+.shot p { font-size: .92rem; color: var(--t3); margin: 0; max-width: 30ch; margin-inline: auto; }
+
+/* Hero: words on the left, one phone on the right. One column until there
+   is genuinely room for two -- a 239px phone beside text does not work
+   much below 820px. */
+.hero-split { display: grid; gap: 30px; align-items: center; grid-template-columns: 1fr; }
+.hero-shot { display: none; }
+@media (min-width: 820px) {
+  .hero-split { grid-template-columns: 1.15fr .85fr; gap: 48px; }
+  .hero-shot { display: block; justify-self: center; }
+  .hero-shot img {
+    width: 258px; height: auto; display: block;
+    border-radius: 22px; border: 1px solid var(--line);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, .55);
+  }
+}
+
+/* ------------------------------------------------------- writeups -- */
+/* Longer-form notes. A gold rule on the left, prose measure, nothing else. */
+.notes { display: grid; gap: 22px; margin-top: 10px; }
+.writeup {
+  border-left: 3px solid var(--gold-edge);
+  padding: 2px 0 2px 20px;
+  max-width: var(--measure);
+}
+.writeup h3 { margin-top: 0; }
+.writeup p:last-child { margin-bottom: 0; }
+
+/* ------------------------------------------- also by Clairveyance -- */
+.also {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+@media (min-width: 740px) { .also { grid-template-columns: 76px 1fr; gap: 24px; } }
+.also-icon { width: 76px; height: 76px; border-radius: 17px; display: block; }
+.also h3 { margin-top: 0; }
+.also p:last-of-type { margin-bottom: 0; }
+.also .cta-row { margin-top: 18px; }
+
+/* ---------------------------------------------------------- footer -- */
+/* Four columns that collapse one at a time, then a credit line, then the
+   small print. The old footer was a single flex row with an auto-margin
+   spacer: at phone width the links wrapped into a ragged stack and the
+   copyright ended up stranded between the wordmark and the nav. A grid
+   gives each group a column of its own and a defined order. */
+.site-footer {
+  border-top: 1px solid var(--line); margin-top: 48px;
+  padding: 40px 0 44px; color: var(--t3); font-size: .92rem;
+}
 .site-footer a { color: var(--t2); }
-.site-footer .spacer { margin-left: auto; }
-.site-footer img { height: 34px; width: auto; opacity: .9; }
+.site-footer a:hover { color: var(--gold); }
+
+.foot-grid {
+  display: grid;
+  gap: 30px 26px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 620px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 940px) { .foot-grid { grid-template-columns: 2fr 1fr 1fr 1.3fr; } }
+
+.foot-brand p { margin: 12px 0 0; max-width: 34ch; }
+.foot-mark { height: 38px; width: auto; display: block; opacity: .95; }
+
+.foot-col h4 {
+  font-family: 'Barlow Semi Condensed', 'Source Sans 3', sans-serif;
+  font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--t1); margin: 0 0 12px; font-weight: 700;
+}
+.foot-col ul { list-style: none; margin: 0; padding: 0; }
+.foot-col li { margin-bottom: 8px; }
 
 /* Share QR in the footer.
    RC, 2026-11-22: "Same QR will need to be on footer on website pages."
    The white plate is not decoration: the code is black modules on white, and
    without a light quiet zone behind it most cameras stop seeing a code. */
-.foot-qr {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 18px;
-  flex-wrap: wrap;
-}
-.foot-qr img {
-  /* height/width stated, and NOT left to the rule above.
-     `.site-footer img { height: 34px }` styles the wordmark, and it was
-     hitting this code too -- it loaded and decoded perfectly and drew at
-     34px, which no camera can read. An image that renders is not an image
-     that works. 96px is comfortably scannable at arm's length. */
-  width: 96px;
-  height: 96px;
-  flex: none;
+.qr-plate {
+  display: inline-block;
   background: #fff;
   border-radius: 10px;
   padding: 6px;
-  display: block;
-  opacity: 1;
+  line-height: 0;
 }
-.foot-qr p {
-  margin: 0;
-  font-size: .86rem;
+.qr-plate img {
+  /* Width AND height stated here, not inherited. An earlier
+     `.site-footer img { height: 34px }` was styling the wordmark and hitting
+     this code too: it loaded and decoded perfectly and drew at 34px, which no
+     camera can read. An image that renders is not an image that works.
+     104px is comfortably scannable at arm's length. */
+  width: 104px; height: 104px; display: block;
 }
+.foot-get p { margin: 12px 0 0; font-size: .86rem; max-width: 26ch; }
+
+/* The credit line to the other app. Reads as a sentence, not a banner. */
+.foot-also {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line);
+}
+.foot-also img { width: 40px; height: 40px; border-radius: 9px; flex: none; }
+.foot-also p { margin: 0; max-width: 72ch; }
+.foot-also strong { color: var(--t2); font-weight: 700; }
+
+.foot-bottom { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.foot-bottom p { margin: 0 0 6px; font-size: .86rem; }
+.foot-bottom p:last-child { margin-bottom: 0; }
