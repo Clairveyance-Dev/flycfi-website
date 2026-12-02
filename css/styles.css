@@ -287,6 +287,10 @@ ul.plain.no li::before { content: '✕'; color: #E0795E; }
 .foot-also img { width: 40px; height: 40px; border-radius: 9px; flex: none; }
 .foot-also p { margin: 0; max-width: 72ch; }
 .foot-also strong { color: var(--t2); font-weight: 700; }
+/* Gold, not the footer's muted grey. This is the one link in the footer that
+   is there to be followed rather than to be found, and in grey it read as
+   plain text. */
+.foot-also a { color: var(--gold); font-weight: 600; }
 
 .foot-bottom { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 .foot-bottom p { margin: 0 0 6px; font-size: .86rem; }
