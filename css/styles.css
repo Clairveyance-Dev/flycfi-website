@@ -156,46 +156,42 @@ ul.plain.no li::before { content: '✕'; color: #E0795E; }
 .prose li { margin-bottom: .4em; }
 
 /* --------------------------------------------------- screenshots -- */
-/* The phone frames. The screenshots are 478x1040 -- twice the size they
-   are drawn at -- so they stay sharp on a retina screen. State width AND
-   height on every <img> so the page does not jump as they arrive. */
-.shots {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: 1fr;
-  margin-top: 8px;
+/* Mostly iPad. RC, 2026-12-02: the iPad is the tool CFIs and students will
+   actually be holding, so the phone shots are the footnote, not the lead.
+   Every image states width AND height so the page does not jump as they
+   arrive, and everything below the first one is lazy. */
+
+/* One iPad screen, full container width, straight under the hero. */
+.hero-shot-band { padding-top: 0; }
+.hero-shot-band img {
+  width: 100%; height: auto; display: block;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .55);
 }
-/* Fixed breakpoints, not auto-fit: six phones against auto-fit gave four on
-   the first row and two stranded on the second. Three and three. */
-@media (min-width: 560px) { .shots { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 900px) { .shots { grid-template-columns: repeat(3, 1fr); gap: 26px 18px; } }
-.shot { text-align: center; }
+
+/* The iPad grid. These are 4:3 landscape, so two across is the most that
+   leaves them readable -- three would be 330px wide and nothing in them
+   could be made out. */
+.shots-wide { display: grid; gap: 26px 20px; grid-template-columns: 1fr; margin-top: 8px; }
+@media (min-width: 720px) { .shots-wide { grid-template-columns: repeat(2, 1fr); } }
+
+/* The phone row, deliberately small and last. */
+.shots-sub { margin-top: 2.4em; }
+.shots-phone { display: grid; gap: 20px; grid-template-columns: repeat(2, 1fr); max-width: 560px; }
+
+.shot { margin: 0; }
 .shot img {
-  width: 100%;
-  max-width: 239px;
-  height: auto;
-  display: block;
-  margin: 0 auto 12px;
-  border-radius: 20px;
+  width: 100%; height: auto; display: block; margin: 0 0 10px;
+  border-radius: 12px;
   border: 1px solid var(--line);
   box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
 }
-.shot h3 { font-size: 1.05rem; margin: 0 0 .25em; }
-.shot p { font-size: .92rem; color: var(--t3); margin: 0; max-width: 30ch; margin-inline: auto; }
-
-/* Hero: words on the left, one phone on the right. One column until there
-   is genuinely room for two -- a 239px phone beside text does not work
-   much below 820px. */
-.hero-split { display: grid; gap: 30px; align-items: center; grid-template-columns: 1fr; }
-.hero-shot { display: none; }
-@media (min-width: 820px) {
-  .hero-split { grid-template-columns: 1.15fr .85fr; gap: 48px; }
-  .hero-shot { display: block; justify-self: center; }
-  .hero-shot img {
-    width: 258px; height: auto; display: block;
-    border-radius: 22px; border: 1px solid var(--line);
-    box-shadow: 0 26px 60px rgba(0, 0, 0, .55);
-  }
+.shots-phone .shot img { border-radius: 18px; }
+.shot figcaption { font-size: .92rem; color: var(--t3); }
+.shot figcaption strong { color: var(--t1); font-weight: 700; display: block; }
+@media (min-width: 560px) {
+  .shot figcaption strong { display: inline; margin-right: .4em; }
 }
 
 /* ------------------------------------------------------- writeups -- */
