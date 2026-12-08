@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlyCFI and QuickBooks</title>
+<meta name="description" content="How FlyCFI connects to QuickBooks Online: what it can see, what it writes, and how to disconnect.">
+<!-- Left out of search results until the Connect button is in a shipped
+     build. The page is correct about what the connection does; it would not
+     be correct to have people arrive here looking for a button that is not in
+     their copy of the app yet. Drop this line when the build ships. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://flycfi.app/quickbooks/">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="brand"><img src="/assets/wordmark.png" alt="FlyCFI"></a>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="prose">
+    <div class="container measure">
+      <h1>FlyCFI and QuickBooks</h1>
+
+      <p>FlyCFI is a student tracker for flight instructors. Connecting it to
+      QuickBooks Online lets an instructor turn the hours they have already
+      logged against a student into an invoice, without typing them twice.</p>
+
+      <h2>Connecting it</h2>
+
+      <p><strong>The Connect button arrives in the next app update.</strong>
+      What follows is how it works.</p>
+
+      <p>The connection is started from inside the app, not from this page:
+      open <strong>Settings</strong>, then <strong>Connect QuickBooks</strong>.
+      You will be taken to Intuit to sign in and approve it, and then back
+      again.</p>
+
+      <p>It has to start in the app because the connection belongs to one
+      flight school's records, and only the app knows which school you are
+      signed in to.</p>
+
+      <h2>What it can see, and what it writes</h2>
+
+      <ul>
+        <li>FlyCFI asks for the QuickBooks Online Accounting permission, and
+        nothing else. No payroll, no banking, no payments permission.</li>
+        <li>It writes customers and invoices for your own students.</li>
+        <li>It reads back whether an invoice has been paid, so the app can stop
+        asking.</li>
+        <li>It never sees your QuickBooks password. Intuit handles the sign-in
+        and hands FlyCFI a token that you can take back at any time.</li>
+        <li>No card number, bank number or payment detail is ever stored by
+        FlyCFI. Students pay through your own QuickBooks, Venmo, cheque or
+        whatever else you already use; FlyCFI only records that they did.</li>
+      </ul>
+
+      <h2>Disconnecting it</h2>
+
+      <p>In the app: <strong>Settings</strong>, then <strong>Disconnect
+      QuickBooks</strong>. That tells Intuit to revoke the permission and
+      deletes the stored token at our end. Your books are untouched, and so are
+      any invoices already raised.</p>
+
+      <p>You can also do it from the QuickBooks side, under
+      <strong>Apps</strong>, which has the same effect.</p>
+
+      <h2>If something goes wrong</h2>
+
+      <p>Write to <a href="mailto:support@flycfi.app">support@flycfi.app</a>.
+      There is more on what is and is not stored in the
+      <a href="/privacy/">privacy policy</a>.</p>
+
+      <p style="margin-top:28px"><a class="btn" href="/get/">Get FlyCFI</a></p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+
+    <div class="foot-grid">
+
+      <div class="foot-brand">
+        <img class="foot-mark" src="/assets/wordmark.png" alt="FlyCFI">
+        <p>The student tracker for flight instructors. A real Part&nbsp;61 syllabus,
+        ACS-graded lessons, and the 61.189 record kept for you.</p>
+      </div>
+
+      <div class="foot-col">
+        <h4>FlyCFI</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/get/">Get the app</a></li>
+          <li><a href="/support/">Support</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/terms/">Terms of use</a></li>
+          <li><a href="mailto:support@flycfi.app">support@flycfi.app</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col foot-get">
+        <h4>Get FlyCFI</h4>
+        <a class="qr-plate" href="/get/"><img src="/assets/share-qr.png" alt="QR code — get FlyCFI" width="104" height="104"></a>
+        <p>Point a phone camera at the code, or go to <a href="/get/">flycfi.app/get</a>.</p>
+      </div>
+
+    </div>
+
+    <div class="foot-also">
+      <img src="/assets/flyregs-icon.png" alt="" aria-hidden="true" width="40" height="40">
+      <p><strong>Also by Clairveyance:</strong> <a href="https://flyregs.com/">FlyRegs</a>
+      &mdash; the whole FAA regulatory library, kept current, with flashcards and study
+      tools for students and instructors. It is what FlyCFI opens when you tap a
+      regulation.</p>
+    </div>
+
+    <div class="foot-bottom">
+      <p>&copy; 2026 Clairveyance. All rights reserved.</p>
+      <p>FlyCFI&trade; and the FlyCFI logo are trademarks of Clairveyance.</p>
+      <p>FlyCFI is not endorsed by or affiliated with the Federal Aviation Administration.</p>
+      <p>QuickBooks is a trademark of Intuit Inc. FlyCFI is not affiliated with Intuit.</p>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>

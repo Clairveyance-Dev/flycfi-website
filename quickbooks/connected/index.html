@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickBooks — FlyCFI</title>
+<meta name="robots" content="noindex, nofollow">
+
+<!-- THIS PAGE IS DELIBERATELY BARE, AND THAT IS THE WHOLE POINT.
+     No stylesheet, no web font, no image, no analytics -- nothing loaded from
+     anywhere. Intuit's own documentation warns about exactly this page:
+     "If your response endpoint renders an HTML page, other resources on that
+     page can see the authorization code in the URL. Scripts can read the URL
+     directly, and all resources may be sent to the URL in the caller and
+     Referer HTTP header."
+     Every other page on flycfi.app pulls a font from Google. On this one that
+     would hand Google the authorization code in a Referer header. So this page
+     has no subresources at all, `no-referrer` below covers anything added by
+     accident later, and the first thing the script does is wipe the query
+     string out of the address bar. -->
+<meta name="referrer" content="no-referrer">
+
+<style>
+  :root { --bg:#07111E; --bg2:#0D1B2B; --line:rgba(255,255,255,.10);
+          --t1:#F2F6FB; --t2:#B9C7D6; --t3:#8296AB; --gold:#E4C775; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--t2); min-height:100vh;
+         display:flex; align-items:center; justify-content:center; padding:24px;
+         font:400 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .card { width:100%; max-width:34rem; background:var(--bg2); border:1px solid var(--line);
+          border-radius:12px; padding:28px 26px 30px; }
+  .mark { font:700 13px/1 inherit; letter-spacing:.16em; text-transform:uppercase;
+          color:var(--gold); margin:0 0 18px; }
+  h1 { font:600 26px/1.25 inherit; color:var(--t1); margin:0 0 12px; }
+  p { margin:0 0 14px }
+  .small { font-size:14px; color:var(--t3) }
+  .ok { color:var(--gold) }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.9em;
+         background:rgba(255,255,255,.06); padding:1px 5px; border-radius:4px }
+  a { color:var(--gold) }
+  .spin { display:inline-block; width:14px; height:14px; margin-right:8px;
+          border:2px solid rgba(228,199,117,.25); border-top-color:var(--gold);
+          border-radius:50%; animation:t .8s linear infinite; vertical-align:-2px }
+  @keyframes t { to { transform:rotate(360deg) } }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <p class="mark">FlyCFI</p>
+  <h1 id="h"><span class="spin" id="spin"></span>Finishing up&hellip;</h1>
+  <div id="body">
+    <p>Linking your QuickBooks company to FlyCFI. This takes a second.</p>
+  </div>
+  <p class="small" id="foot">FlyCFI never sees your QuickBooks password, and
+  never stores a card number.</p>
+</div>
+
+<script>
+(function () {
+  // STEP ONE, BEFORE ANYTHING ELSE: take the parameters and wipe them out of
+  // the address bar. After this line the code is in a local variable and not
+  // in the URL, so it cannot be read off the screen, cannot be sent in a
+  // Referer header, and does not end up in browser history or a shared link.
+  var p = new URLSearchParams(window.location.search);
+  var code = p.get('code');
+  var realmId = p.get('realmId');
+  var state = p.get('state');
+  var err = p.get('error');
+  try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
+
+  var h = document.getElementById('h');
+  var bodyEl = document.getElementById('body');
+
+  function show(title, html) {
+    h.textContent = title;
+    bodyEl.innerHTML = html;
+  }
+
+  // Intuit sends `error=access_denied` when somebody taps Cancel on the
+  // consent screen. That is not a failure worth alarming anyone about.
+  if (err) {
+    var nice = err === 'access_denied'
+      ? 'You chose not to connect, so nothing changed.'
+      : 'QuickBooks reported: <code>' + String(err).replace(/[<>&]/g, '') + '</code>';
+    show('Not connected', '<p>' + nice + '</p><p class="small">You can try again '
+      + 'any time from Settings in FlyCFI.</p>');
+    return;
+  }
+
+  if (!code || !realmId || !state) {
+    show('Something is missing from this link',
+      '<p>This page is the last step of connecting QuickBooks, and it was opened '
+      + 'without the details it needs. That usually means the link was copied by '
+      + 'hand rather than followed.</p>'
+      + '<p class="small">Start again from Settings in FlyCFI.</p>');
+    return;
+  }
+
+  fetch('https://ctbchuldaxkmatdddqlk.supabase.co/functions/v1/quickbooks-oauth', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'complete', code: code, realm_id: realmId, state: state })
+  })
+  .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) })
+  .then(function (res) {
+    if (res.ok && res.j && res.j.ok) {
+      var who = res.j.company_name
+        ? '<strong class="ok">' + String(res.j.company_name).replace(/[<>&]/g, '') + '</strong>'
+        : 'your QuickBooks company';
+      show('QuickBooks is connected',
+        '<p>FlyCFI is now linked to ' + who + '.</p>'
+        + '<p>You can close this page and go back to the app.</p>'
+        + '<p class="small">To undo it later: Settings, then Disconnect QuickBooks. '
+        + 'That also tells Intuit to forget the permission.</p>');
+      return;
+    }
+    var msg = (res.j && (res.j.error || res.j.hint)) || 'Something went wrong at our end.';
+    show('Could not finish connecting',
+      '<p>' + String(msg).replace(/[<>&]/g, '') + '</p>'
+      + '<p class="small">Nothing was changed in QuickBooks. Start again from '
+      + 'Settings in FlyCFI, or write to '
+      + '<a href="mailto:support@flycfi.app">support@flycfi.app</a>.</p>');
+  })
+  .catch(function () {
+    // A network failure here is indistinguishable, from the browser, from a
+    // server that refused. Say what is true -- we do not know -- rather than
+    // blaming a side.
+    show('Could not reach FlyCFI',
+      '<p>The connection to QuickBooks was approved, but this page could not '
+      + 'reach FlyCFI to finish saving it.</p>'
+      + '<p class="small">Check your signal and open Settings in FlyCFI: if it '
+      + 'does not say Connected, start again.</p>');
+  });
+})();
+</script>
+</body>
+</html>
