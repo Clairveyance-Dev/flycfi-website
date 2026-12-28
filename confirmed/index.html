@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email confirmed — FlyCFI</title>
+<meta name="description" content="Your FlyCFI email address is confirmed. Open the app and sign in.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://flycfi.app/confirmed/">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<!--
+  NO GOOGLE FONTS LINK ON THIS PAGE, AND IT IS NOT AN OVERSIGHT.
+
+  Supabase's default signup template sends the browser here with a finished
+  session in the URL fragment: #access_token=...&refresh_token=... Every
+  other page on this site links fonts.googleapis.com. This one must not,
+  because this one holds a credential while it is open.
+
+  A stylesheet cannot read location.hash, and a fragment is never sent in a
+  request, so today's font link would not actually leak the token. The point
+  is that nothing on this page should ever be in a position to. The moment
+  somebody adds a third-party SCRIPT to a shared head include, a page with
+  no third-party origins at all stays safe and a page with three does not.
+
+  styles.css already falls back to -apple-system, which is what a student
+  on an iPhone or iPad sees anyway. The cost of leaving the fonts out here
+  is nil; the cost of putting them back is a class of bug nobody would spot.
+-->
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="brand"><img src="/assets/wordmark.png" alt="FlyCFI"></a>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="prose">
+    <div class="container measure">
+
+      <h1 id="h">Your email is confirmed</h1>
+
+      <p id="sub">That is the last step before you can sign in. Open FlyCFI
+      and sign in with the email and password you just chose.</p>
+
+      <div id="student">
+        <p style="margin-top:26px"><strong>Signing in as a student?</strong>
+        After you sign in, FlyCFI asks whether you are the instructor or the
+        student. Choose <strong>I am a student</strong> and type the
+        eight-character code your instructor gave you.</p>
+      </div>
+
+      <!-- Before the buttons, not after. In the error state everything
+           above is hidden, and with this block last the page read
+           "This link did not work" / [Open FlyCFI] / "here is why" --
+           the action offered before the explanation of what went wrong. -->
+      <div id="expired" style="display:none">
+        <p><strong>This link has expired or has already been used.</strong>
+        A confirmation link works once. Open FlyCFI, try to sign in, and use
+        <em>Send it again</em> on the screen that tells you to check your
+        email.</p>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" id="open" href="flycfi://">Open FlyCFI</a>
+        <a class="btn btn-ghost" href="/get/">Get the app</a>
+      </div>
+
+      <p id="manual" style="margin-top:26px;font-size:.95rem">
+      If that button does nothing, the app is not installed on this device.
+      Open FlyCFI on the device you installed it on and sign in there &mdash;
+      your email is confirmed either way, on every device.</p>
+
+      <p style="margin-top:30px;font-size:.9rem">Stuck? Write to
+      <a href="mailto:support@flycfi.app">support@flycfi.app</a> and we will
+      sort it out.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+
+    <div class="foot-grid">
+
+      <div class="foot-brand">
+        <img class="foot-mark" src="/assets/wordmark.png" alt="FlyCFI">
+        <p>The student tracker for flight instructors. A real Part&nbsp;61 syllabus,
+        ACS-graded lessons, and the 61.189 record kept for you.</p>
+      </div>
+
+      <div class="foot-col">
+        <h4>FlyCFI</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/get/">Get the app</a></li>
+          <li><a href="/support/">Support</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/terms/">Terms of use</a></li>
+          <li><a href="mailto:support@flycfi.app">support@flycfi.app</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col foot-get">
+        <h4>Get FlyCFI</h4>
+        <a class="qr-plate" href="/get/"><img src="/assets/share-qr.png" alt="QR code — get FlyCFI" width="104" height="104"></a>
+        <p>Point a phone camera at the code, or go to <a href="/get/">flycfi.app/get</a>.</p>
+      </div>
+
+    </div>
+
+    <div class="foot-also">
+      <img src="/assets/flyregs-icon.png" alt="" aria-hidden="true" width="40" height="40">
+      <p><strong>Also by Clairveyance:</strong> <a href="https://flyregs.com/">FlyRegs</a>
+      &mdash; the whole FAA regulatory library, kept current, with flashcards and study
+      tools for students and instructors. It is what FlyCFI opens when you tap a
+      regulation.</p>
+    </div>
+
+    <div class="foot-bottom">
+      <p>&copy; 2026 Clairveyance. All rights reserved.</p>
+      <p>FlyCFI&trade; and the FlyCFI logo are trademarks of Clairveyance.</p>
+      <p>FlyCFI is not endorsed by or affiliated with the Federal Aviation Administration.</p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+(function () {
+  // WHAT THIS PAGE IS FOR.
+  //
+  // Before it existed, confirming an email dropped the student on the
+  // marketing home page. The link worked, the account was confirmed, and
+  // nothing on screen said so -- they were left on a page selling them an
+  // app they had just installed, with no idea what to do next. Measured on
+  // 2026-12-27: the whole journey took under two minutes and this was the
+  // only step with no feedback at all.
+  //
+  // THIS PAGE DELIBERATELY DOES NOT FORWARD THE TOKEN TO THE APP.
+  //
+  // /reset-password/ has to hand its token over, because setting a new
+  // password needs that session. Confirming does not: the student already
+  // has a password -- they chose it one minute ago -- and signs in with it
+  // normally. So the credential in the fragment is not passed on, not put
+  // in the deep link, and not kept. It stops here.
+  //
+  // It is also removed from the address bar immediately. Supabase puts a
+  // live access_token and refresh_token in the fragment; left alone they sit
+  // in the URL where they can be copied out, shared in a screenshot, or
+  // restored by the browser the next time it reopens this tab.
+
+  var rawHash = (window.location.hash || '').replace(/^#/, '');
+  var frag = new URLSearchParams(rawHash);
+  var query = new URLSearchParams(window.location.search);
+
+  // Strip the fragment before anything else happens on this page.
+  // replaceState keeps the entry rather than adding one, so Back still
+  // leaves the site instead of landing on a copy that still has the token.
+  if (rawHash) {
+    try {
+      window.history.replaceState(null, '', window.location.pathname);
+    } catch (e) {
+      // Old or locked-down browser. Not fatal: the token is still only in
+      // the fragment, which is never sent anywhere. Carry on.
+    }
+  }
+
+  // Supabase reports a dead link in the fragment on the default template,
+  // and in the query string when it bounces off the verify endpoint. Read
+  // both, because which one arrives depends on a template setting that is
+  // not controlled from here.
+  var err = frag.get('error') || frag.get('error_code')
+         || query.get('error') || query.get('error_code');
+
+  if (err) {
+    document.getElementById('h').textContent = 'This link did not work';
+    document.getElementById('sub').style.display = 'none';
+    document.getElementById('student').style.display = 'none';
+    document.getElementById('manual').style.display = 'none';
+    document.getElementById('expired').style.display = 'block';
+    return;
+  }
+
+  // No token and no error means somebody opened /confirmed/ directly rather
+  // than from an email. Saying "your email is confirmed" to them would be a
+  // lie, so soften it to something true either way and leave the rest.
+  if (!frag.get('access_token') && !query.get('token_hash')) {
+    document.getElementById('h').textContent = 'Confirming your email';
+    document.getElementById('sub').textContent =
+      'Open the link in the "Confirm your email address" email we sent you. '
+      + 'Once it is confirmed, open FlyCFI and sign in.';
+  }
+})();
+</script>
+</body>
+</html>
