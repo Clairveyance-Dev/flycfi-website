@@ -6,13 +6,22 @@
 <title>Reset your password — FlyCFI</title>
 <meta name="description" content="Set a new FlyCFI password. Opening the app now.">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://flycfi.app/reset-password/">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- token page -->
+<!-- NOTHING CROSS-ORIGIN IS FETCHED HERE, on purpose.
+     This page is reached with a one-time token in its query string.
+     Every subresource a page loads is a request that carries the
+     page it was loaded from, and the full URL of this page IS the
+     token. Three Google Fonts links sat here from launch until
+     2026-12-28; browsers default to sending only the origin
+     cross-origin, so there is no evidence anything leaked, but
+     that is a default and not a promise. The fonts are gone and
+     no-referrer is set above, so neither has to be trusted.
+     The local stylesheet below is same-origin and stays. -->
 <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -139,8 +148,12 @@
   // the token is still unused when it gets here.
   //
   // The other comes from Supabase's DEFAULT recovery template, which FlyCFI
-  // is still on -- template edits need a paid plan or custom SMTP, and this
-  // project has neither. That template links to Supabase's own verify URL,
+  // was on until 2026-12-28. The note here used to say template edits need a
+  // paid plan or custom SMTP "and this project has neither" -- it has had
+  // custom SMTP through Resend all along, so the template was settable the
+  // whole time and nobody had tried. It is set now. This branch stays for the
+  // emails sent before that, which still have an hour to run.
+  // That old template links to Supabase's own verify URL,
   // which consumes the token itself and then redirects here with the
   // finished session in the URL FRAGMENT: #access_token=...&refresh_token=...
   // A fragment is never sent to a server, so it is readable only here, in

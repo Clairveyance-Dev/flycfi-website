@@ -1,0 +1,27 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["XKDX5FBN92.com.clairveyance.flycfi"],
+        "components": [
+          {
+            "/": "/confirmed",
+            "comment": "Confirm an email address. Opens the app instead of the web page."
+          },
+          {
+            "/": "/confirmed/*",
+            "comment": "Same, with a trailing slash or anything under it."
+          },
+          {
+            "/": "/reset-password",
+            "comment": "Set a new password. Opens the app instead of the web page."
+          },
+          {
+            "/": "/reset-password/*",
+            "comment": "Same, with a trailing slash or anything under it."
+          }
+        ]
+      }
+    ]
+  }
+}
