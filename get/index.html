@@ -7,6 +7,27 @@
 <meta name="description" content="Get FlyCFI — the CFI's student tracker.">
 <meta name="robots" content="noindex">
 <!--
+  THIS PAGE IS WHAT THE STUDENT'S TEXT MESSAGE SHOWS.
+
+  The instructor's "Send text" button puts a link to this page in the message,
+  and Messages draws the card under it out of these five tags. Without them it
+  falls back to a bare blue link with no name and no logo, which is exactly how
+  a scam text looks -- and this one arrives from a number the student has never
+  seen, carrying a six-character code. The card is what makes it credible.
+
+  `noindex` above does not stop it: Messages fetches the page itself rather
+  than asking a search engine, so the card still draws.
+-->
+<meta property="og:title" content="Get FlyCFI">
+<meta property="og:description" content="Download FlyCFI for iPhone and iPad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flycfi.app/get">
+<meta property="og:image" content="https://flycfi.app/assets/og-share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FlyCFI">
+<meta name="twitter:card" content="summary_large_image">
+<!--
   THE PAGE THE QR CODE POINTS AT.
 
   https://flycfi.app/get is what the share QR code resolves to -- the code
@@ -47,6 +68,14 @@
     <a class="btn btn-primary" href="/">See what FlyCFI does</a>
     <a class="btn btn-ghost" data-store-alt href="#" hidden>Open the App Store</a>
   </div>
+
+  <!-- A student arriving from their instructor's text has the code already and
+       needs to know what to do with it; the message says so, but a text is easy
+       to lose above the keyboard. Written so it reads as "not you, then" to the
+       CFI who got here by scanning the QR code below. -->
+  <p class="note" style="margin-top:2rem">Sent here by your flight instructor? Install
+  the app, open it, and choose <strong>I'm a student</strong> &mdash; then enter the
+  code they sent you.</p>
 
   <p style="margin-top:2.25rem"><img class="get-qr" src="/assets/share-qr.png" alt="QR code for FlyCFI"></p>
   <p class="note">This code points here, not at a store listing, so it keeps working

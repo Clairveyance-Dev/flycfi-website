@@ -9,7 +9,16 @@
 <meta property="og:description" content="FlyCFI is a student tracker for CFIs: a real Part 61 syllabus, ACS-graded lessons, hours against 61.109(a), endorsements that print onto labels, and an app of their own for each student.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://flycfi.app/">
-<meta property="og:image" content="https://flycfi.app/assets/app-icon-512.png">
+<!-- A 1200x630 card, not the 512x512 app icon that used to be here. Messages,
+     Slack and the rest draw a SQUARE as a small thumbnail beside one line of
+     text; only a wide image becomes the banner. The shape of this file decides
+     the shape of the card, so it is drawn to size by scripts/make_share_card.py
+     rather than pointed at whatever icon happened to exist. -->
+<meta property="og:image" content="https://flycfi.app/assets/og-share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FlyCFI">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://flycfi.app/">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
