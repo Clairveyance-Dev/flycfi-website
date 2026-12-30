@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join your instructor on FlyCFI</title>
+<meta name="description" content="Open your flight training in FlyCFI.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!--
+  WHERE A STUDENT'S INVITATION LANDS WHEN THE APP IS NOT INSTALLED.
+
+  The instructor's "Send text" button puts https://flycfi.app/join?c=CODE in
+  the message. On a phone that HAS FlyCFI this page is never drawn at all: the
+  app claims /join in .well-known/apple-app-site-association, so iOS hands the
+  URL straight to the app, which connects the student to their instructor's
+  record without them typing anything. RC, 2026-12-30: "student gets a text
+  with a code, clicks it, that should directly open FC on that device if
+  already installed... only IF the student doesn't already have the app,
+  should it direct them to the app store."
+
+  So everything below is the second case: no app, therefore a browser, and
+  from here the only useful destination is the App Store.
+
+  NOTHING CROSS-ORIGIN IS FETCHED HERE, on purpose, and this is the one rule
+  on this page that must not be relaxed for the sake of a nicer typeface. The
+  URL of this page contains the student's code. Every subresource a page loads
+  is a request that carries the page it was loaded from, so a single
+  stylesheet link to another host would hand the code to that host. The
+  Google Fonts links that sit in the other pages' heads are deliberately
+  absent, no-referrer is set above, and the code is stripped out of the
+  address bar below before anything else runs. The local stylesheet is
+  same-origin and stays.
+
+  The card the text message draws comes from the og: tags below -- they moved
+  here from /get along with the link itself. Messages fetches the page to
+  build the card, which is why noindex does not suppress it.
+-->
+<meta property="og:title" content="Your flight training — FlyCFI">
+<meta property="og:description" content="Your instructor has set up your training. Tap to open it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flycfi.app/join">
+<meta property="og:image" content="https://flycfi.app/assets/og-share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FlyCFI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/styles.css">
+<style>
+  .join-wrap { max-width: 34rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; text-align: center; }
+  .join-wrap h1 { margin-bottom: .5rem; }
+  .join-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 2rem; letter-spacing: .18em; font-weight: 700;
+    display: inline-block; padding: .6rem 1.1rem; border-radius: 12px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+    margin: .25rem 0 1.25rem;
+  }
+  .join-wrap .cta-row { justify-content: center; }
+</style>
+</head>
+<!--
+  NOTE the absence of `data-store-redirect`, which /get/ does carry. That
+  attribute makes store.js jump straight to the App Store the moment Apple
+  confirms the listing -- right over the top of the code this student is
+  about to need, and over the custom-scheme attempt below that can still
+  recover a phone which already has the app. Here the store is one tap on a
+  button sitting directly under the code, which is "direct them to the App
+  Store" without taking the code off the screen on the way.
+-->
+<body>
+<main class="join-wrap">
+  <img src="/assets/wordmark.png" alt="FlyCFI" style="height:44px">
+
+  <h1 id="head">Opening FlyCFI&hellip;</h1>
+  <p id="msg" data-store-msg>One moment.</p>
+
+  <div id="needs-app" hidden>
+    <p>You will need the free app first. Install it, open it, and
+    choose <strong>I&rsquo;m a student</strong> &mdash; then enter this code:</p>
+    <p><span class="join-code" id="code-shown"></span></p>
+  </div>
+
+  <div id="no-code" hidden>
+    <p><strong>This link is missing its code.</strong> That usually means the
+    message was trimmed. Open the text your instructor sent and tap the link in
+    it rather than copying the address, or ask them to send it again.</p>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" data-store-cta data-store-cta-live="Open the App Store"
+       aria-disabled="true" href="#">Checking the App Store&hellip;</a>
+    <a class="btn btn-ghost" data-store-alt href="#" hidden>Open the App Store</a>
+    <a class="btn btn-ghost" href="/">See what FlyCFI does</a>
+  </div>
+
+  <p class="note" style="margin-top:2rem">Already installed FlyCFI? Open it and
+  choose <strong>I&rsquo;m a student</strong>. Stuck? Write to
+  <a href="mailto:support@flycfi.app">support@flycfi.app</a>.</p>
+
+  <noscript>
+    <p class="note">FlyCFI is a free iPhone and iPad app from Clairveyance.
+    Search the App Store for <strong>FlyCFI</strong>, open it, and choose
+    &ldquo;I&rsquo;m a student&rdquo;. Your code is in the text message your
+    instructor sent you.</p>
+  </noscript>
+</main>
+
+<script>
+/* Runs BEFORE store.js, and the order matters: the first thing it does is
+   take the code out of the address bar. */
+(function () {
+  var code = '';
+  try {
+    code = new URLSearchParams(window.location.search).get('c') || '';
+  } catch (e) { /* an ancient browser gets the manual path below */ }
+  code = code.trim();
+
+  /* Out of the address bar, the history entry and anything a later script
+     could read off the URL -- while keeping it on screen, which is the whole
+     reason the student is here. replaceState does not reload. */
+  if (code && window.history && window.history.replaceState) {
+    try {
+      window.history.replaceState(null, '', window.location.pathname);
+    } catch (e) { /* not fatal: no-referrer above still holds */ }
+  }
+
+  var head = document.getElementById('head');
+
+  if (!code) {
+    head.textContent = 'This link is missing its code';
+    document.getElementById('msg').hidden = true;
+    document.getElementById('no-code').hidden = false;
+    return;
+  }
+
+  document.getElementById('code-shown').textContent = code;
+
+  /* One last try at the app before giving up on it.
+     iOS remembers a student who once chose "open in Safari" for this site,
+     and from then on the universal link stops matching -- the app is right
+     there and the link still lands here. The custom scheme has no such
+     memory, so this recovers exactly that case. On a phone with no app it
+     does nothing visible. */
+  var opened = false;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) opened = true;
+  });
+  try {
+    window.location.href = 'flycfi://join?c=' + encodeURIComponent(code);
+  } catch (e) { /* no handler: the store path below is the answer */ }
+
+  window.setTimeout(function () {
+    if (opened) return;              /* the app took it after all */
+    head.textContent = 'Get FlyCFI to open your training';
+    document.getElementById('needs-app').hidden = false;
+  }, 1200);
+})();
+</script>
+<script src="/js/store.js"></script>
+</body>
+</html>

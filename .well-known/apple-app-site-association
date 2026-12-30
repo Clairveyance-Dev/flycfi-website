@@ -2,7 +2,9 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["XKDX5FBN92.com.clairveyance.flycfi"],
+        "appIDs": [
+          "XKDX5FBN92.com.clairveyance.flycfi"
+        ],
         "components": [
           {
             "/": "/confirmed",
@@ -18,6 +20,14 @@
           },
           {
             "/": "/reset-password/*",
+            "comment": "Same, with a trailing slash or anything under it."
+          },
+          {
+            "/": "/join",
+            "comment": "An instructor's invitation code, sent by text. Opens the app and connects the student to their record instead of showing the web page."
+          },
+          {
+            "/": "/join/*",
             "comment": "Same, with a trailing slash or anything under it."
           }
         ]
